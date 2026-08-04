@@ -1,0 +1,50 @@
+# Define the application services
+
+services:
+  api:
+    # Build the FastAPI image
+
+    build: .
+
+    # Expose the API
+
+    ports:
+      - "8000:8000"
+
+    # Wait for PostgreSQL
+
+    depends_on:
+      - db
+
+    # Load environment variables
+
+    env_file:
+      - .env
+
+  db:
+    # PostgreSQL image
+
+    image: postgres:17
+
+    # PostgreSQL configuration
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    # Expose PostgreSQL
+
+    ports:
+      - "5433:5432"
+
+    # Persist database data
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+# Docker volume
+
+volumes:
+  postgres_data:
